@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Analytics Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="container">
+        <header>
+            <h1>Audio Insight</h1>
+            <p>Upload your call recordings. Uncover hidden sentiments. Optimize performance.</p>
+        </header>
+
+        <div class="back-nav hidden" id="back-nav">
+            <button class="text-btn" id="back-btn"><i class="fas fa-arrow-left"></i> BACK</button>
+        </div>
+
+        <main class="main-layout" id="main-layout">
+            <!-- SIDEBAR / UPLOAD SECTION -->
+            <section class="upload-container" id="upload-container">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="icon-container">
+                        <i class="fas fa-waveform upload-icon"></i>
+                    </div>
+                    <p class="drop-text">Drag & Drop</p> <!-- Shortened for sidebar -->
+                    <p class="or-text">or</p>
+                    <input type="file" id="file-input" accept=".mp3, .wav, .m4a" hidden>
+                    <button class="btn browse-btn" id="browse-btn">Browse</button>
+                    <div class="file-info" id="file-name"></div>
+                </div>
+                
+                <button class="btn analyze-btn" id="analyze-btn" disabled>
+                    <i class="fas fa-bolt"></i> Analyze
+                </button>
+
+                <!-- Loader moved inside this sidebar area as per sketch -->
+                <div class="loading-status hidden" id="loading-status">
+                    <div class="spinner-small"></div>
+                    <p>Analysing Recording...</p>
+                </div>
+            </section>
+
+            <!-- DASHBOARD SECTION -->
+            <section class="results-container hidden" id="results-container">
+                <!-- New 2-Column Dashboard Layout -->
+                <div class="analytics-dashboard" id="analytics-dashboard">
+                    
+                    <!-- LEFT PANEL (Sentiment) -->
+                    <div class="glass-panel left-panel">
+                        <div class="sentiment-container">
+                            <div class="score-circle">
+                                <svg width="180" height="180" viewBox="0 0 150 150">
+                                    <circle cx="75" cy="75" r="70" class="score-ring-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none"></circle>
+                                    <circle cx="75" cy="75" r="70" class="score-ring" id="score-ring" stroke="#6366f1" stroke-width="8" fill="none"></circle>
+                                </svg>
+                                <div class="score-text-overlay">
+                                    <span id="sentiment-score">0.0</span>
+                                    <p class="sentiment-label" id="sentiment-label">NEUTRAL</p>
+                                </div>
+                            </div>
+                            <h3 class="panel-title">Sentiment Score</h3>
+                        </div>
+
+                        <div class="topics-container-wrapper">
+                            <h3 class="panel-subtitle">Top Keywords:</h3>
+                            <div class="tags-container" id="topics-container">
+                                <!-- Tags injected here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT PANEL (Stats + Summary) -->
+                    <div class="right-panel">
+                        
+                        <div class="stats-row">
+                            <div class="glass-panel stat-card">
+                                <h3>Call Duration</h3>
+                                <div class="stat-value" id="call-duration">-- sec</div>
+                            </div>
+                            <div class="glass-panel stat-card">
+                                <h3>Word Count</h3>
+                                <div class="stat-value" id="word-count">--</div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel summary-card">
+                            <h3>SUMMARY</h3>
+                            <div class="summary-content" id="call-summary">
+                                <!-- Summary text -->
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

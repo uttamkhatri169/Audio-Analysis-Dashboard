@@ -1,0 +1,6 @@
+.env
+__pycache__/
+*.pyc
+test files/
+calls_audio/
+*.log
